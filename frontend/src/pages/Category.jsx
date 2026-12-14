@@ -1,18 +1,11 @@
-import {Link,useParams} from "react-router-dom";
-import {categories} from "../data/categories";
-import {threads} from "../data/threads";
-
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { categories as localCategories } from "../data/categories";
+import { api } from "../lib/api";
 export default function Category(){
-  const {slug}=useParams();
-  const current=categories.find(c=>c.slug===slug)||categories[2];
-  return <section className="category-page">
-    <div className="category-heading"><h1>{current.title}</h1><Link className="primary-btn" to="#new-thread">Начать тред</Link></div>
-    <div className="thread-list">{threads.map(thread=><article className="thread" key={thread.title}>
-      <h2>{thread.title}</h2><div className="thread-body"><img src={thread.image} alt=""/>
-        <div className="thread-content"><p>{thread.text.split("\n").map((line,i)=><span key={i}>{line}<br/></span>)}</p>
-          <Link to="#answers">Ответы +{thread.answers}</Link>
-        </div>
-      </div>
-    </article>)}</div>
-  </section>
+ const {slug}=useParams();const [posts,setPosts]=useState([]),[cats,setCats]=useState([]),[error,setError]=useState(""),[loading,setLoading]=useState(true);
+ useEffect(()=>{api("/categories").then(setCats).catch(()=>setCats([]));},[]);
+ useEffect(()=>{setLoading(true);api("/posts?limit=100").then(data=>{setPosts(data||[]);setError("")}).catch(e=>setError(e.message||"Не удалось загрузить треды")).finally(()=>setLoading(false));},[]);
+ const local=localCategories.find(c=>c.slug===slug);const serverCat=cats.find(c=>c.slug===slug)||cats.find(c=>local&&c.name===local.title);const current=local||localCategories[0];const visible=slug?posts.filter(p=>serverCat?p.category_id===serverCat.id:(local&&p.category_id===localCategories.findIndex(c=>c.slug===slug)+1)):posts;
+ return <section className="category-page"><div className="category-heading"><div><h1>{slug?current.title:"Все треды"}</h1><p>{slug?current.text:"Обсуждения из всех категорий WWchan"}</p></div><Link className="primary-btn" to="/new-thread">＋ Создать тред</Link></div>{error&&<p className="form-error">{error}</p>}{loading?<p className="empty-state">Загружаем треды…</p>:visible.length===0?<p className="empty-state">Пока нет тредов в этой категории. Будь первым!</p>:<div className="thread-list">{visible.map(post=><article className="thread" key={post.id}><div className="thread-meta"><span>#{post.id} · {post.author_name||"аноним"}</span><span>{post.created_at?new Date(post.created_at).toLocaleString("ru-RU"):""}</span></div><h2><Link to={`/thread/${post.id}`}>{post.title}</Link></h2><div className="thread-body">{post.image_url&&<img src={post.image_url} alt="Изображение треда"/>}<div className="thread-content"><p>{post.content}</p><Link to={`/thread/${post.id}`}>Открыть тред и ответы →</Link></div></div></article>)}</div>}</section>
 }

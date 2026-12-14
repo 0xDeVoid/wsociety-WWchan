@@ -477,3 +477,78 @@ nav a:hover{
         height:68px;
     }
 }
+/* Формы регистрации и создания треда */
+.form-page{padding:38px 20px 52px;display:flex;justify-content:center;align-items:flex-start;min-height:420px}
+.gradient-form{width:min(100%,656px);padding:38px 48px 42px;border-radius:18px;background:radial-gradient(ellipse at 95% 10%,rgba(185,255,0,.2),transparent 38%),radial-gradient(ellipse at 5% 100%,rgba(127,58,239,.72),transparent 53%),linear-gradient(125deg,#342b3e,#29272b 55%,#3d304d);display:flex;flex-direction:column;gap:20px}
+.gradient-form h1{margin:0 0 4px;text-align:center;color:var(--lime);font-size:23px;font-weight:600}
+.gradient-form label,.comment-form label{display:flex;flex-direction:column;gap:10px;font-size:16px;font-weight:700;color:#fff}
+.gradient-form input,.gradient-form textarea,.gradient-form select,.comment-form textarea{width:100%;border:1px solid transparent;outline:none;border-radius:18px;background:#1f1c24;color:#f7f4fb;padding:13px 17px;font:inherit;font-size:15px;transition:border-color .18s,box-shadow .18s}
+.gradient-form input,.gradient-form select{min-height:44px}
+.gradient-form textarea,.comment-form textarea{resize:vertical;min-height:94px}
+.gradient-form input:focus,.gradient-form textarea:focus,.gradient-form select:focus,.comment-form textarea:focus{border-color:var(--purple2);box-shadow:0 0 0 3px rgba(127,58,239,.18)}
+.gradient-form select option{background:#211e25;color:white}
+/* Поля создания треда повторяют пропорции макета и остаются адаптивными */
+.thread-form{align-items:flex-start}
+.thread-form h1{width:100%;margin-bottom:12px}
+.thread-form label{width:100%;max-width:476px}
+.thread-form .field-title,.thread-form .field-photo,.thread-form .field-photo-url{max-width:316px}
+.thread-form .field-category{max-width:316px}
+.thread-form .field-content{max-width:476px}
+.thread-form .field-photo input[type="file"]{font-size:12px;padding:10px 12px}
+.thread-form .form-submit{align-self:center;margin-top:4px}
+.auth-form{width:min(100%,478px);padding:42px 48px 36px;gap:22px;align-items:stretch}
+.auth-form label{text-align:center}
+.auth-form input{text-align:left}
+.form-submit{align-self:center;min-height:48px;min-width:180px;border-radius:19px;font-size:16px;padding:12px 20px;margin-top:2px}
+.form-submit:disabled{opacity:.65;cursor:wait}
+.form-error{color:#ffb7c5;background:rgba(150,25,55,.2);border:1px solid rgba(255,100,130,.25);padding:10px 13px;border-radius:10px}
+.form-note,.form-switch{margin:0;text-align:center;font-size:13px;color:#ddd}
+.form-note a,.form-switch a,.back-link{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+.category-page{padding:26px 25px 42px;min-height:350px}
+.category-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}
+.category-heading h1{margin:0 0 5px;color:var(--lime);font-size:22px}
+.category-heading p{margin:0;color:#c7c2ce;font-size:12px}
+.category-heading .primary-btn{flex-shrink:0;font-size:12px;padding:10px 15px}
+.thread-list{display:grid;gap:14px}
+.thread{padding:17px 19px;border:1px solid #493269;border-radius:10px;background:linear-gradient(135deg,#17121e,#211e25 70%,#24251c);box-shadow:0 5px 15px rgba(0,0,0,.12)}
+.thread h2{margin:7px 0 12px;font-size:17px;line-height:1.4;color:#fff}
+.thread h2 a:hover{color:var(--lime)}
+.thread-meta{display:flex;justify-content:space-between;gap:12px;color:#aaa2b5;font-size:11px}
+.thread-body{display:flex;gap:14px;align-items:flex-start}
+.thread-body>img{width:100px;max-height:120px;object-fit:cover;border-radius:7px}
+.thread-content{min-width:0;flex:1}
+.thread-content p,.post-text{white-space:pre-wrap;overflow-wrap:anywhere;color:#e7e3eb;font-size:13px;line-height:1.65;margin:0 0 10px}
+.thread-content a{font-size:12px;color:var(--lime)}
+.empty-state{text-align:center;color:#d2cbd9;padding:42px 10px}
+.thread-detail h1{font-size:23px;margin:10px 0 18px}
+.post-image{display:block;max-width:100%;max-height:420px;object-fit:contain;border-radius:8px;margin-top:12px}
+.comments-title{font-size:17px;color:var(--lime);margin:25px 0 13px}
+.comment{padding:14px 16px;margin-bottom:10px;background:#201c25;border:1px solid #393044;border-radius:9px}
+.comment p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.6}
+.comment-form{display:flex;flex-direction:column;gap:13px;margin:20px 0}
+.comment-form label{font-size:14px}
+.comment-form textarea{margin-top:0}
+.comment-form .primary-btn{align-self:flex-start;font-size:12px;padding:10px 15px}
+.back-link{display:inline-block;margin-top:16px;font-size:12px}
+.nav-button{background:none;border:0;color:var(--lime);font:inherit;font-size:9px;font-weight:600;cursor:pointer;padding:0}
+@media(max-width:620px){.header{height:auto;min-height:46px;padding:8px 13px;gap:12px;flex-wrap:wrap}.header nav{gap:11px;flex-wrap:wrap;justify-content:flex-end}.header nav a,.nav-button{font-size:9px}.form-page{padding:24px 12px 36px}.gradient-form,.auth-form{padding:28px 22px;border-radius:14px}.gradient-form h1{font-size:21px}.category-page{padding:22px 13px 32px}.category-heading{align-items:flex-start;flex-direction:column}.thread{padding:14px}.thread-body>img{width:75px}.thread-meta{font-size:10px}.thread-meta span:last-child{text-align:right}.thread h2{font-size:15px}}
+
+/* Вход и регистрация находятся на одной странице аккаунта */
+.auth-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;border-radius:15px;background:rgba(20,17,24,.72)}
+.auth-mode-switch button{border:0;border-radius:11px;padding:10px 12px;background:transparent;color:#c9c2d2;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .18s,color .18s}
+.auth-mode-switch button.active{background:#7f3aef;color:#fff;box-shadow:0 3px 12px rgba(0,0,0,.18)}
+.auth-inline-switch{border:0;padding:0;background:none;color:var(--lime);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.nav-username{color:#fff;font-size:9px;font-weight:600;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:620px){.nav-username{font-size:9px}}
+
+/* Create-thread modal */
+.thread-modal-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(10,8,16,.72);backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:22px;overflow-y:auto;}
+.thread-modal{position:relative;width:min(680px,100%);max-height:calc(100vh - 44px);overflow-y:auto;border-radius:22px;box-shadow:0 24px 90px rgba(0,0,0,.48);}
+.thread-modal .gradient-form{width:100%;max-width:none;margin:0;padding:38px 36px 34px;box-sizing:border-box;}
+.thread-modal .thread-form label{max-width:100%;}
+.thread-modal .thread-form .field-title,.thread-modal .thread-form .field-photo,.thread-modal .thread-form .field-photo-url,.thread-modal .thread-form .field-category{max-width:100%;}
+.thread-modal-close{position:absolute;z-index:2;right:14px;top:14px;width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.15);border-radius:50%;background:rgba(20,18,25,.55);color:#fff;cursor:pointer;transition:background .2s,transform .2s;}
+.thread-modal-close:hover{background:#8038f5;transform:rotate(90deg);}
+.create-thread-nav{font:inherit;color:inherit;background:transparent;border:0;padding:0;cursor:pointer;}
+.create-thread-nav:hover{color:#a7ff24;}
+@media(max-width:620px){.thread-modal-backdrop{padding:10px;align-items:flex-start}.thread-modal{max-height:calc(100dvh - 20px);border-radius:16px;margin:auto 0}.thread-modal .gradient-form{padding:34px 20px 24px}.thread-modal-close{right:10px;top:10px;width:32px;height:32px}.create-thread-nav{font-size:9px!important}}
