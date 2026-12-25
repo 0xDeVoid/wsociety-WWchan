@@ -1,62 +1,107 @@
 import { useState } from "react";
-import { useSearchParams, useLocation, useNavigate } from "react-router-dom";
+import { Eye, EyeOff } from "lucide-react";
+import Profile from "../components/Profile";
 import { api } from "../lib/api";
 
-export default function AuthPage() {
-  const [searchParams] = useSearchParams();
-  const location = useLocation();
-  const navigate = useNavigate();
-  const [mode, setMode] = useState(location.pathname === "/login" ? "login" : "register");
-  const register = mode === "register";
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
+export default function AuthPage({ initial, user, logout, done, back }) {
+  const [register, setRegister] = useState(initial === "register");
+  const [show, reveal] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-
-  function switchMode(nextMode) {
-    setMode(nextMode);
-    setError("");
-  }
-
+  if (user) return <Profile logout={logout} />;
   async function submit(e) {
     e.preventDefault();
-    setError("");
+    const fields = new FormData(e.currentTarget);
+    const username = fields.get("username").trim(),
+      password = fields.get("password");
+    if (!username || (register && username.length < 3))
+      return setError("Введи никнейм от 3 символов.");
+    if (register && new TextEncoder().encode(password).length > 72)
+      return setError("Пароль слишком длинный. Выбери более короткий.");
     setBusy(true);
+    setError("");
     try {
-      const cleanUsername = username.trim();
-      const data = await api(register ? "/register" : "/login", {
+      const { token } = await api(register ? "/register" : "/login", {
         method: "POST",
-        body: JSON.stringify({ username: cleanUsername, password }),
+        body: JSON.stringify({ username, password }),
       });
-      localStorage.setItem("wwchan_token", data.token);
-      localStorage.setItem("wwchan_username", cleanUsername);
-      window.dispatchEvent(new Event("wwchan-auth"));
-      navigate(searchParams.get("next") === "new-thread" ? "/new-thread" : "/category");
-    } catch (err) {
-      setError(err.message || "Не удалось выполнить запрос");
+      if (!token) throw new Error("Сервер не вернул данные для входа.");
+      localStorage.setItem("wwchan_token", token);
+      localStorage.setItem("wwchan_username", username);
+      done();
+    } catch (e) {
+      setError(
+        e.status === 401
+          ? "Неверный никнейм или пароль."
+          : e.status === 409
+            ? "Этот никнейм уже занят."
+            : e.message,
+      );
     } finally {
       setBusy(false);
     }
   }
-
   return (
-    <section className="form-page">
-      <form className="gradient-form auth-form" onSubmit={submit}>
-        <h1>{register ? "Создание аккаунта" : "Вход в аккаунт"}</h1>
-        <div className="auth-mode-switch" role="tablist" aria-label="Действие с аккаунтом">
-          <button type="button" role="tab" aria-selected={register} className={register ? "active" : ""} onClick={() => switchMode("register")}>Регистрация</button>
-          <button type="button" role="tab" aria-selected={!register} className={!register ? "active" : ""} onClick={() => switchMode("login")}>Вход</button>
-        </div>
-        <label>Никнейм
-          <input required minLength="3" maxLength="50" autoComplete="username" value={username} onChange={e => setUsername(e.target.value)} />
+    <form className="credentials" onSubmit={submit}>
+      <h2 id="dialog-title">{back ? "Войти для публикации" : "Аккаунт"}</h2>
+      {back && <small>Текст треда сохранится в этом окне.</small>}
+      <div className="modes">
+        {["Вход", "Регистрация"].map((name, i) => (
+          <button
+            key={name}
+            type="button"
+            disabled={busy}
+            aria-pressed={register === Boolean(i)}
+            onClick={() => {
+              setRegister(Boolean(i));
+              setError("");
+              reveal(false);
+            }}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      <label>
+        Никнейм
+        <input
+          name="username"
+          required
+          autoComplete="username"
+          maxLength="50"
+          placeholder={register ? "От 3 символов" : "Твой никнейм"}
+        />
+      </label>
+      <div className="password">
+        <label>
+          Пароль
+          <input
+            key={String(register)}
+            name="password"
+            type={show ? "text" : "password"}
+            required
+            minLength={register ? 6 : 1}
+            placeholder={register ? "От 6 символов" : "Твой пароль"}
+            autoComplete={register ? "new-password" : "current-password"}
+          />
         </label>
-        <label>Пароль
-          <input required minLength={register ? 6 : undefined} type="password" autoComplete={register ? "new-password" : "current-password"} value={password} onChange={e => setPassword(e.target.value)} />
-        </label>
-        {error && <p className="form-error" role="alert">{error}</p>}
-        <button className="primary-btn form-submit" disabled={busy}>{busy ? "Подождите…" : register ? "Зарегистрироваться" : "Войти"}</button>
-        <p className="form-switch">{register ? "Уже есть аккаунт?" : "Впервые на WWchan?"} <button type="button" className="auth-inline-switch" onClick={() => switchMode(register ? "login" : "register")}>{register ? "Войти" : "Создать аккаунт"}</button></p>
-      </form>
-    </section>
+        <button
+          type="button"
+          aria-label={show ? "Скрыть пароль" : "Показать пароль"}
+          onClick={() => reveal(!show)}
+        >
+          {show ? <EyeOff size={18} /> : <Eye size={18} />}
+        </button>
+      </div>
+      {error && <div role="alert">{error}</div>}
+      <button className="confirm" disabled={busy}>
+        {busy ? "Подожди…" : register ? "Создать аккаунт" : "Войти"}
+      </button>
+      {back && (
+        <button type="button" className="secondary" onClick={back}>
+          Вернуться к треду
+        </button>
+      )}
+    </form>
   );
 }

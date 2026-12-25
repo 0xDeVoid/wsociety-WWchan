@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"golang.org/x/crypto/bcrypt"
 
@@ -114,11 +115,18 @@ func (s *Service) GetComments(ctx context.Context, postID int) ([]models.Comment
 // === REACTIONS ===
 
 func (s *Service) SetReaction(ctx context.Context, userID int, postID *int, commentID *int, value int16) error {
-	if value != 1 && value != -1 {
+	if value != 0 && value != 1 && value != -1 {
 		return errors.New("invalid reaction value")
 	}
 	if (postID == nil && commentID == nil) || (postID != nil && commentID != nil) {
 		return errors.New("target must be exactly one: post or comment")
 	}
 	return s.storage.SetReaction(ctx, userID, postID, commentID, value)
+}
+
+func (s *Service) Profile(ctx context.Context, id int) (json.RawMessage, error) {
+	return s.storage.Profile(ctx, id)
+}
+func (s *Service) Avatar(ctx context.Context, id int, url string) error {
+	return s.storage.Avatar(ctx, id, url)
 }

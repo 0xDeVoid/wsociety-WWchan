@@ -17,7 +17,9 @@ export async function api(path, options = {}) {
   try {
     response = await fetch(`${API_BASE}/api${path}`, { ...options, headers });
   } catch {
-    throw new Error("Не удалось подключиться к серверу. Проверь, запущен ли backend.");
+    throw new Error(
+      "Не удалось подключиться к серверу. Проверь, запущен ли backend.",
+    );
   }
 
   const raw = response.status === 204 ? "" : await response.text();
@@ -31,8 +33,12 @@ export async function api(path, options = {}) {
   }
 
   if (!response.ok) {
-    const message = typeof data === "string" ? data : data?.error || data?.message;
-    throw new Error(message || `Ошибка запроса (${response.status})`);
+    const message =
+      typeof data === "string" ? data : data?.error || data?.message;
+    throw Object.assign(
+      new Error(message || `Ошибка запроса (${response.status})`),
+      { status: response.status },
+    );
   }
   return data;
 }

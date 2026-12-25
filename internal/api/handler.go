@@ -23,22 +23,24 @@ func NewHandler(srv *service.Service, mw *Middleware) *Handler {
 }
 
 func (h *Handler) RegisterRoutes(mux *http.ServeMux) {
+	mux.HandleFunc("GET /api/me", h.mw.Auth(h.profile))
+	mux.HandleFunc("PUT /api/me/avatar", h.mw.Auth(h.avatar))
 	mux.HandleFunc("POST /api/register", h.register)
 	mux.HandleFunc("POST /api/login", h.login)
 	mux.HandleFunc("GET /api/categories", h.getCategories)
 
 	mux.HandleFunc("GET /api/posts", h.getPosts)
 	mux.HandleFunc("GET /api/posts/{id}", h.getPostByID)
-	
+
 	// Защищенные роуты
 	mux.HandleFunc("POST /api/posts", h.mw.Auth(h.createPost))
-	
+
 	mux.HandleFunc("GET /api/posts/{id}/comments", h.getComments)
 	mux.HandleFunc("POST /api/posts/{id}/comments", h.mw.Auth(h.createComment))
 
 	mux.HandleFunc("POST /api/posts/{id}/reactions", h.mw.Auth(h.reactPost))
 	mux.HandleFunc("POST /api/comments/{id}/reactions", h.mw.Auth(h.reactComment))
-	
+
 	mux.HandleFunc("POST /api/upload", h.mw.Auth(h.uploadFile))
 }
 
@@ -218,7 +220,7 @@ func (h *Handler) uploadFile(w http.ResponseWriter, r *http.Request) {
 
 	ext := filepath.Ext(header.Filename)
 	filename := strconv.FormatInt(time.Now().UnixNano(), 10) + ext
-	
+
 	os.MkdirAll("uploads", os.ModePerm)
 	dst, err := os.Create(filepath.Join("uploads", filename))
 	if err != nil {

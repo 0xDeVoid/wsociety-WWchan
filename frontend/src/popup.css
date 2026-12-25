@@ -1,0 +1,256 @@
+.header nav,
+.reply-bar,
+.attachments,
+.identity,
+.compose,
+.account-trigger,
+.ww-popup button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.header nav {
+  gap: 18px;
+}
+.header nav a,
+.account-trigger {
+  font:
+    600 11px Inter,
+    Arial,
+    sans-serif;
+}
+.account-trigger,
+.compose,
+.ww-popup button,
+.form-note button {
+  cursor: pointer;
+  border: none;
+}
+.account-trigger {
+  background: #251a35;
+  border: 1px solid #553688;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+.account-trigger span {
+  max-width: 95px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-trigger:hover {
+  border-color: var(--lime);
+}
+.reply-bar {
+  justify-content: space-between;
+  margin: 22px 0 14px;
+  flex-wrap: wrap;
+}
+.reply-bar h2 {
+  margin: 0;
+}
+.compose,
+.confirm {
+  background: var(--lime);
+  font:
+    700 13px Inter,
+    Arial,
+    sans-serif;
+  color: #15151a;
+  border-radius: 12px;
+  padding: 11px 16px;
+  flex-shrink: 0;
+}
+.compose:hover,
+.confirm:hover {
+  background: #d2ff60;
+}
+.form-note button {
+  color: var(--lime);
+  background: none;
+  font: inherit;
+  padding: 0;
+  text-decoration: underline;
+}
+html:has(.ww-popup[open]) {
+  overflow: hidden;
+}
+.ww-popup {
+  padding: 0;
+  border: 1px solid #484050;
+  border-radius: 21px;
+  color: #faf8ff;
+  background: #19171e;
+  box-shadow: 0 24px 80px #0009;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 28px);
+  color-scheme: dark;
+  overscroll-behavior: contain;
+}
+.ww-popup::backdrop {
+  background: #08060dba;
+  backdrop-filter: blur(5px);
+}
+.popup-body {
+  padding: 28px;
+  background: radial-gradient(ellipse at 0 0, #452376, transparent 200px);
+}
+.ww-popup form:not([hidden]),
+.profile {
+  width: min(360px, calc(100vw - 82px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 17px;
+}
+.ww-popup form.composer {
+  width: min(470px, calc(100vw - 82px));
+}
+.ww-popup h2 {
+  font-size: 23px;
+  margin: 0 32px 4px 0;
+  letter-spacing: -0.6px;
+}
+.ww-popup button {
+  justify-content: center;
+  font:
+    600 14px Inter,
+    Arial,
+    sans-serif;
+}
+.ww-popup button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.dismiss,
+.password button {
+  position: absolute;
+  right: 17px;
+  top: 17px;
+  background: #ffffff0d;
+  color: #ded9e7;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+.dismiss:hover,
+.secondary:hover {
+  background: #463359;
+}
+.modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #0f0d13;
+  border-radius: 12px;
+  padding: 4px;
+}
+.modes button,
+.secondary {
+  padding: 10px;
+  border-radius: 9px;
+  color: #d2cbdc;
+  background: transparent;
+}
+.secondary {
+  background: #302b39;
+}
+.ww-popup button[aria-pressed="true"] {
+  background: #7334cf;
+  color: white;
+}
+.ww-popup label {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  font:
+    600 13px Inter,
+    Arial,
+    sans-serif;
+  color: #e5e0ec;
+}
+.ww-popup :is(input, textarea, select) {
+  min-width: 0;
+  width: 100%;
+  border: 1px solid #423b4b;
+  border-radius: 10px;
+  background: #100f14;
+  padding: 12px;
+  color: white;
+  font:
+    400 15px/1.4 Inter,
+    Arial,
+    sans-serif;
+  resize: vertical;
+}
+.ww-popup :is(input, textarea, select):focus {
+  outline: 2px solid #ac78ff;
+  outline-offset: 1px;
+}
+.ww-popup ::placeholder,
+.ww-popup small {
+  color: #aaa2b5;
+}
+.password {
+  position: relative;
+}
+.password input {
+  padding-right: 45px;
+}
+.password button {
+  right: 7px;
+  top: auto;
+  bottom: 6px;
+  background: none;
+}
+.ww-popup .confirm {
+  min-height: 46px;
+  margin-top: 3px;
+}
+.ww-popup [role="alert"] {
+  color: #ffabb9;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.identity {
+  background: #282331;
+  padding: 18px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.identity svg {
+  color: var(--lime);
+  flex: none;
+}
+@media (max-width: 540px) {
+  .header nav {
+    gap: 10px;
+  }
+  .header nav a,
+  .account-trigger {
+    font-size: 10px;
+  }
+  .header nav a[href="#contacts"] {
+    display: none;
+  }
+  .account-trigger span {
+    max-width: 60px;
+  }
+  .popup-body {
+    padding: 21px 17px;
+  }
+  .ww-popup form:not([hidden]),
+  .ww-popup form.composer,
+  .profile {
+    width: calc(100vw - 60px);
+    gap: 14px;
+  }
+  .ww-popup :is(input, textarea, select) {
+    font-size: 16px;
+  }
+  .ww-popup .secondary {
+    font-size: 12px;
+  }
+  .ww-popup h2 {
+    font-size: 20px;
+  }
+}
