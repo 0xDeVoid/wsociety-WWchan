@@ -1,6 +1,14 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Mail, Send, UserRound, X, Plus } from "lucide-react";
+import {
+  Mail,
+  Send,
+  UserRound,
+  X,
+  Plus,
+  Maximize,
+  Minimize,
+} from "lucide-react";
 import Logo from "./Logo";
 import AuthPage from "../pages/AuthPage";
 import CreateThread from "../pages/CreateThread";
@@ -20,6 +28,40 @@ export function NewThreadButton({ categoryId }) {
       <Plus size={18} />
       Создать тред
     </button>
+  );
+}
+
+function FullscreenButton() {
+  const [active, setActive] = useState(Boolean(document.fullscreenElement));
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    const sync = () => setActive(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", sync);
+    return () => document.removeEventListener("fullscreenchange", sync);
+  }, []);
+  if (!document.fullscreenEnabled) return null;
+  const label = active ? "Выйти из полноэкранного режима" : "На весь экран";
+  async function toggle() {
+    setError(false);
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch {
+      setError(true);
+    }
+  }
+  return (
+    <div className="screen-mode">
+      <button type="button" onClick={toggle} aria-label={label} title={label}>
+        {active ? <Minimize size={18} /> : <Maximize size={18} />}
+      </button>
+      {error && (
+        <span role="alert" onClick={() => setError(false)}>
+          Браузер заблокировал полноэкранный режим. Попробуй открыть сайт в
+          отдельной вкладке.
+        </span>
+      )}
+    </div>
   );
 }
 
@@ -129,6 +171,7 @@ export default function Layout({ children }) {
               )}
               <span>{user || "Аккаунт"}</span>
             </button>
+            <FullscreenButton />
           </nav>
         </header>
         <main>{children}</main>

@@ -2,7 +2,7 @@
 :root { 
     font-family:Inter,Arial,sans-serif;
     color:#f4f2f8;
-    background:#747272;
+    background:#050505;
     --purple:#7f3aef;
     --purple2:#9a45ff;
     --lime:#b9ff00;
@@ -21,7 +21,7 @@ html {
 body { 
     margin:0;
     min-width:320px;
-    background:#747272;
+    background:#050505;
 }
 
 a {
@@ -30,11 +30,12 @@ a {
 }
 
 .site-shell {
-    width:min(100% - 18px,645px);
-    margin:24px auto 12px;
+    width:100%;
+    display:flex;
+    flex-direction:column;
     background:var(--black);
-    min-height:calc(100vh - 36px);
-    box-shadow:0 0 0 1px rgba(255,255,255,.04);
+    min-height:100vh;
+    min-height:100dvh;
 }
 
 .header {
@@ -354,7 +355,7 @@ nav a:hover{
     display:flex;
     flex-direction:column;
     gap:20px;
-    max-width:448px;
+    grid-template-columns:minmax(0,1fr);
     margin:0 auto;
 }
 
@@ -409,9 +410,7 @@ nav a:hover{
 }
 
 @media(max-width:560px){
-    .site-shell{width:calc(100% - 12px);
-        margin-top:6px;
-    }
+
     .header{
         padding:0 14px;
     }
