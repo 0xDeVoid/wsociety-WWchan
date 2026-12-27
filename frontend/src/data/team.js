@@ -1,7 +1,7 @@
 export const team = [
-  ["Владислав Сошников","/assets/team1.jpg"],
-  ["Валерия Петрова","/assets/team2.jpg"],
-  ["Софья Макарова","/assets/team3.jpg"],
-  ["Лилия Орлова","/assets/team4.jpg"],
-  ["Ксения Волосникова","/assets/team5.jpg"]
+  ["Владислав Сошников", "/assets/WSOCIETY-01.png"],
+  ["Валерия Петрова", "/assets/WSOCIETY-04.png"],
+  ["Софья Макарова", "/assets/WSOCIETY-05.png"],
+  ["Лилия Орлова", "/assets/WSOCIETY-03.png"],
+  ["Ксения Волосникова", "/assets/WSOCIETY-02.png"]
 ];
