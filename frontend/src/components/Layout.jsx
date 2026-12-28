@@ -67,6 +67,7 @@ function FullscreenButton() {
 
 function Popup({ close, children }) {
   const ref = useRef(null);
+  const backdropDown = useRef(false);
   useEffect(() => {
     const el = ref.current;
     el.showModal();
@@ -78,11 +79,16 @@ function Popup({ close, children }) {
       aria-labelledby="dialog-title"
       className="ww-popup"
       onCancel={(e) => {
+        if (e.target !== e.currentTarget) return;
         e.preventDefault();
         close();
       }}
+      onMouseDown={(e) => {
+        backdropDown.current = e.target === e.currentTarget;
+      }}
       onClick={(e) => {
-        if (e.target === e.currentTarget) close();
+        if (backdropDown.current && e.target === e.currentTarget) close();
+        backdropDown.current = false;
       }}
     >
       <div className="popup-body">
