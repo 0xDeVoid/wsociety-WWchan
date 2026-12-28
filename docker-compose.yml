@@ -19,11 +19,11 @@ services:
       context: .
       dockerfile: Dockerfile
     ports:
-      - "8081:8081"
+      - "8080:8080"
     environment:
       - DB_URL=postgres://wwchan:secretpassword@db:5432/wwchan_db?sslmode=disable
       - JWT_SECRET=supersecretjwtkey_please_change
-      - PORT=8081
+      - PORT=8080
     volumes:
       - uploads_data:/app/uploads
     depends_on:
@@ -33,7 +33,7 @@ services:
   adminer:
     image: adminer
     ports:
-      - "8081:8081"
+      - "8081:8080"
     depends_on:
       - db
     restart: unless-stopped
